@@ -1,3 +1,25 @@
-body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; background: #0f1115; color: #e6e8ee; }
-h1 { font-size: 1.6rem; }
-#status { color: #9aa3b2; }
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; background: #0f1115; color: #e6e8ee; }
+h1 { font-size: 1.6rem; margin: 0; }
+.tagline { color: #9aa3b2; margin: 0.25rem 0 1rem; }
+.toolbar { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.25rem; }
+button, a.btn { background: #1d2230; color: #e6e8ee; border: 1px solid #2c3347; border-radius: 8px; padding: 0.45rem 0.8rem; cursor: pointer; text-decoration: none; font-size: 0.9rem; }
+button:hover, a.btn:hover { background: #262c3d; }
+.status { color: #9aa3b2; font-size: 0.85rem; }
+.item { background: #161a23; border: 1px solid #232838; border-radius: 12px; padding: 1rem; margin-bottom: 0.75rem; }
+.item h2 { font-size: 1rem; margin: 0 0 0.35rem; }
+.badges { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.badge { font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 999px; background: #232838; color: #c9d1e0; }
+.badge.source-ci { background: #3a1f1f; color: #ffb4b4; }
+.badge.source-github { background: #1f2a3a; color: #a9c7ff; }
+.badge.source-vault { background: #2a1f3a; color: #d3b4ff; }
+.badge.source-calendar { background: #1f3a2a; color: #a9ffc9; }
+.reason { color: #9aa3b2; font-size: 0.82rem; margin: 0.35rem 0; }
+.body { color: #c9d1e0; font-size: 0.9rem; white-space: pre-wrap; margin: 0.35rem 0; }
+.next { background: #1a2233; border-left: 3px solid #4f7cff; padding: 0.5rem 0.75rem; border-radius: 6px; margin: 0.5rem 0; font-size: 0.88rem; }
+.next strong { color: #a9c7ff; }
+.actions { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.actions button { font-size: 0.8rem; padding: 0.3rem 0.6rem; }
+.score { font-variant-numeric: tabular-nums; color: #ffd479; font-weight: 600; }
+.empty { color: #9aa3b2; text-align: center; padding: 2rem; }

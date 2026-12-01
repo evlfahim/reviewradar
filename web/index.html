@@ -1,16 +1,25 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ReviewRadar</title>
-    <link rel="stylesheet" href="/style.css" />
-  </head>
-  <body>
-    <main id="app">
-      <h1>ReviewRadar</h1>
-      <p id="status">Loading…</p>
-    </main>
-    <script type="module" src="/main.ts"></script>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ReviewRadar</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>ReviewRadar</h1>
+    <p class="tagline">One ranked queue across PRs, CI, notes and calendar.</p>
+    <div class="toolbar">
+      <button id="btn-scan">Scan</button>
+      <button id="btn-dryrun">Dry-run preview</button>
+      <a id="btn-csv" href="/api/export.csv" download="reviewradar.csv">Export CSV</a>
+      <span id="status" class="status"></span>
+    </div>
+  </header>
+  <section id="queue" aria-live="polite"></section>
+</main>
+<script src="/app.js" defer></script>
+</body>
 </html>

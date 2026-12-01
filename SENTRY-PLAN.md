@@ -32,7 +32,7 @@ Core logic lives in a framework-free TypeScript package (reviewradar-core) with 
 - [x] 4. Implement vault connector: scan Obsidian vault for notes tagged/flagged for review (e.g. #review) into the store
 - [x] 5. Implement calendar connector: read local calendar events (ics/icalendar export) and flag items needing prep before meetings
 - [x] 6. Implement ranking engine: score by urgency, age, source weight and calendar proximity; emit a human-readable reason string per item
-- [ ] 7. Build the review queue UI: ranked list, reason badges, dry-run preview, approve/snooze/dismiss/open actions, CSV export
+- [x] 7. Build the review queue UI: ranked list, reason badges, dry-run preview, approve/snooze/dismiss/open actions, CSV export
 - [ ] 8. Add CLI: `reviewradar scan`, `reviewradar queue`, `reviewradar next` printing the top item and its next action
 - [ ] 9. Add tests for ranking and each connector with fixture data; ensure `npm test` passes
 - [ ] 10. Write README: how to run locally, how to configure connectors, and how to wrap reviewradar-core as a VS Code extension or Obsidian plugin
