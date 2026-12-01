@@ -95,14 +95,17 @@ async function cmdQueue(values: { db?: string; json: boolean; csv: boolean; limi
     const shown = limit ? ranked.slice(0, limit) : ranked;
     if (values.csv) {
       process.stdout.write(itemsToCsv(shown.map((r) => r.item)));
+      if (shown.length === 0) process.exitCode = 1;
       return;
     }
     if (values.json) {
       console.log(JSON.stringify(shown.map((r) => ({ ...r, nextAction: nextAction(r.item) })), null, 2));
+      if (shown.length === 0) process.exitCode = 1;
       return;
     }
     if (shown.length === 0) {
       console.log("Queue is empty. Run `reviewradar scan` to ingest items.");
+      process.exitCode = 1;
       return;
     }
     shown.forEach((r, idx) => {
@@ -124,6 +127,7 @@ async function cmdNext(values: { db?: string; json: boolean }) {
     if (!top) {
       if (values.json) console.log(JSON.stringify({ item: null }));
       else console.log("Queue is empty. Run `reviewradar scan` to ingest items.");
+      process.exitCode = 1;
       return;
     }
     const action = nextAction(top.item);

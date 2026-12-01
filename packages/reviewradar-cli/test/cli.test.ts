@@ -60,3 +60,18 @@ describe("cli", () => {
     await expect(run("node", [CLI, "bogus"])).rejects.toThrow();
   });
 });
+
+describe("cli empty queue", () => {
+  it("queue and next exit non-zero on an empty db", async () => {
+    const tmp = await mkdtemp(path.join(tmpdir(), "reviewradar-empty-"));
+    const emptyDb = path.join(tmp, "empty.db");
+    try {
+      await expect(run("node", [CLI, "queue", "--db", emptyDb])).rejects.toThrow();
+      await expect(run("node", [CLI, "next", "--db", emptyDb])).rejects.toThrow();
+      await expect(run("node", [CLI, "queue", "--db", emptyDb, "--json"])).rejects.toThrow();
+      await expect(run("node", [CLI, "next", "--db", emptyDb, "--json"])).rejects.toThrow();
+    } finally {
+      await rm(tmp, { recursive: true, force: true });
+    }
+  });
+});
