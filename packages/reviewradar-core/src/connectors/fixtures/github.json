@@ -1,0 +1,48 @@
+{
+  "repo": "example/reviewradar",
+  "pulls": [
+    {
+      "number": 42,
+      "title": "Add ranking engine",
+      "body": "Implements deterministic scoring",
+      "url": "https://github.com/example/reviewradar/pull/42",
+      "createdAt": "2026-11-28T09:00:00.000Z",
+      "updatedAt": "2026-12-01T10:30:00.000Z",
+      "headSha": "abc123",
+      "checks": [
+        { "name": "build", "status": "completed", "conclusion": "success" },
+        { "name": "test", "status": "completed", "conclusion": "failure" }
+      ]
+    },
+    {
+      "number": 43,
+      "title": "Fix snooze resurface",
+      "body": "Snoozed items reappear after snoozedUntil",
+      "url": "https://github.com/example/reviewradar/pull/43",
+      "createdAt": "2026-11-30T14:00:00.000Z",
+      "updatedAt": "2026-12-01T11:15:00.000Z",
+      "headSha": "def456",
+      "checks": [
+        { "name": "build", "status": "completed", "conclusion": "success" }
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "id": 1001,
+      "prNumber": 42,
+      "body": "Can we add a reason string to the score?",
+      "url": "https://github.com/example/reviewradar/pull/42#discussion_r1001",
+      "createdAt": "2026-12-01T09:45:00.000Z",
+      "updatedAt": "2026-12-01T09:45:00.000Z"
+    },
+    {
+      "id": 1002,
+      "prNumber": 43,
+      "body": "LGTM once CI passes",
+      "url": "https://github.com/example/reviewradar/pull/43#discussion_r1002",
+      "createdAt": "2026-12-01T11:00:00.000Z",
+      "updatedAt": "2026-12-01T11:00:00.000Z"
+    }
+  ]
+}

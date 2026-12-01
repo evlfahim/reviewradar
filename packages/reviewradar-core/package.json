@@ -15,7 +15,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && mkdir -p dist/connectors/fixtures && cp src/connectors/fixtures/github.json dist/connectors/fixtures/github.json",
     "test": "vitest run"
   },
   "devDependencies": {
