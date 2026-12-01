@@ -66,3 +66,42 @@ describe("rankItems", () => {
     expect(ranked.map((r) => r.item.id)).toEqual(["b", "a"]);
   });
 });
+
+describe("rankItems", () => {
+  it("filters dismissed and approved items", () => {
+    const items = [
+      item({ id: "a", status: "dismissed" }),
+      item({ id: "b", status: "approved" }),
+      item({ id: "c", status: "pending" }),
+    ];
+    const ranked = rankItems(items as any, { now });
+    expect(ranked.map((r) => r.item.id)).toEqual(["c"]);
+  });
+
+  it("sorts by score descending", () => {
+    const items = [
+      item({ id: "low", urgency: { priority: 0.1 } }),
+      item({ id: "high", urgency: { priority: 0.95 } }),
+    ];
+    const ranked = rankItems(items as any, { now });
+    expect(ranked[0].item.id).toBe("high");
+    expect(ranked[0].score).toBeGreaterThanOrEqual(ranked[1].score);
+  });
+
+  it("keeps score within 0..1", () => {
+    const { score } = scoreItem(item({ urgency: { priority: 1, pinned: true }, dueAt: "2026-12-01T11:00:00Z", createdAt: "2026-11-01T00:00:00Z" }), now);
+    expect(score).toBeGreaterThanOrEqual(0);
+    expect(score).toBeLessThanOrEqual(1);
+  });
+
+  it("marks overdue items in the reason", () => {
+    const { reason } = scoreItem(item({ dueAt: "2026-11-30T12:00:00Z", urgency: { priority: 0.5, dueAt: "2026-11-30T12:00:00Z" } }), now);
+    expect(reason).toContain("overdue");
+  });
+
+  it("includes age and pinned in the reason", () => {
+    const { reason } = scoreItem(item({ createdAt: "2026-11-30T12:00:00Z", urgency: { priority: 0.5, pinned: true } }), now);
+    expect(reason).toMatch(/old/);
+    expect(reason).toContain("pinned");
+  });
+});

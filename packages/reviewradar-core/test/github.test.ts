@@ -56,3 +56,29 @@ describe("github connector", () => {
     store.close();
   });
 });
+
+describe("github connector edge cases", () => {
+  it("maps fixture checks to ci-failure items only for failures", async () => {
+    const fixture = await loadFixture();
+    const items = fixtureToItems(fixture);
+    const ci = items.filter((i) => i.kind === "ci-failure");
+    expect(ci).toHaveLength(1);
+    expect(ci[0].metadata.checkName).toBe("test");
+    expect(ci[0].id).toBe("ci:pr:42:check:test");
+  });
+
+  it("produces stable ids for PRs and comments", async () => {
+    const fixture = await loadFixture();
+    const items = fixtureToItems(fixture);
+    const ids = items.map((i) => i.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("falls back to fixture when live fetch throws", async () => {
+    const items = await githubConnector({
+      token: "t", repo: "o/r",
+      fetchImpl: (async () => { throw new Error("network down"); }) as typeof fetch,
+    });
+    expect(items.length).toBeGreaterThan(0);
+  });
+});

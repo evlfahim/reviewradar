@@ -41,3 +41,31 @@ describe("calendar connector", () => {
     store.close();
   });
 });
+
+describe("calendar connector edge cases", () => {
+  it("skips events past the 24h grace window", () => {
+    const ev = { uid: "old", title: "Old", description: "", start: "2026-11-28T10:00:00Z" };
+    expect(eventToItem(ev, new Date("2026-12-01T12:00:00Z"), 48)).toBeNull();
+  });
+
+  it("includes events within the prep window", () => {
+    const ev = { uid: "soon", title: "Soon", description: "", start: "2026-12-01T18:00:00Z" };
+    const item = eventToItem(ev, new Date("2026-12-01T12:00:00Z"), 48);
+    expect(item).not.toBeNull();
+    expect(item?.urgency.priority).toBeGreaterThan(0.5);
+  });
+
+  it("parses events with DTEND and URL", async () => {
+    const events = await loadCalendar();
+    const first = events[0];
+    expect(first.end).toBe("2026-12-02T15:00:00.000Z");
+    expect(first.location).toBe("Room 4B");
+  });
+
+  it("eventToItem scales priority by proximity", () => {
+    const now = new Date("2026-12-01T12:00:00Z");
+    const near = eventToItem({ uid: "n", title: "n", description: "", start: "2026-12-01T14:00:00Z" }, now, 48);
+    const far = eventToItem({ uid: "f", title: "f", description: "", start: "2026-12-02T12:00:00Z" }, now, 48);
+    expect(near!.urgency.priority).toBeGreaterThan(far!.urgency.priority);
+  });
+});

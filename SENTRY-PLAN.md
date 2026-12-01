@@ -34,5 +34,5 @@ Core logic lives in a framework-free TypeScript package (reviewradar-core) with 
 - [x] 6. Implement ranking engine: score by urgency, age, source weight and calendar proximity; emit a human-readable reason string per item
 - [x] 7. Build the review queue UI: ranked list, reason badges, dry-run preview, approve/snooze/dismiss/open actions, CSV export
 - [x] 8. Add CLI: `reviewradar scan`, `reviewradar queue`, `reviewradar next` printing the top item and its next action
-- [ ] 9. Add tests for ranking and each connector with fixture data; ensure `npm test` passes
+- [x] 9. Add tests for ranking and each connector with fixture data; ensure `npm test` passes
 - [ ] 10. Write README: how to run locally, how to configure connectors, and how to wrap reviewradar-core as a VS Code extension or Obsidian plugin
