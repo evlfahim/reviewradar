@@ -63,3 +63,35 @@ describe("vault connector edge cases", () => {
     expect(item.urgency.priority).toBe(0.6);
   });
 });
+
+describe("vault createdAt", () => {
+  it("uses frontmatter created date when present", async () => {
+    const notes = await scanVault();
+    const arch = notes.find((n) => n.title === "Architecture review");
+    expect(arch?.createdAt).toMatch(/^2026-11-20/);
+  });
+
+  it("falls back to mtime when no frontmatter date", async () => {
+    const notes = await scanVault();
+    const prep = notes.find((n) => n.title === "Meeting prep");
+    expect(prep?.createdAt).toMatch(/^2026-11-28/);
+  });
+});
+
+describe("vault createdAt mtime fallback", () => {
+  it("falls back to mtime when frontmatter has no date", async () => {
+    const { mkdtemp, writeFile, rm } = await import("node:fs/promises");
+    const os = await import("node:os");
+    const path = await import("node:path");
+    const dir = await mkdtemp(path.join(os.tmpdir(), "vault-"));
+    try {
+      await writeFile(path.join(dir, "nodate.md"), "---\ntitle: No date\ntags: [review]\n---\n# No date\n#review body\n");
+      const notes = await scanVault({ vaultPath: dir });
+      expect(notes).toHaveLength(1);
+      const st = await import("node:fs/promises").then((m) => m.stat(path.join(dir, "nodate.md")));
+      expect(notes[0].createdAt).toBe(st.mtime.toISOString());
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+});

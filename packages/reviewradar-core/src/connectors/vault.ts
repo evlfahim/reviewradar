@@ -26,6 +26,17 @@ const DEFAULT_VAULT = path.join(
   "vault"
 );
 
+function parseFrontmatterDate(fm: Record<string, unknown>): string | undefined {
+  for (const key of ["created", "createdAt", "date", "created_at", "published"]) {
+    const v = fm[key];
+    if (typeof v === "string" && v.trim()) {
+      const d = new Date(v.trim());
+      if (!isNaN(d.getTime())) return d.toISOString();
+    }
+  }
+  return undefined;
+}
+
 function parseFrontmatter(raw: string): { frontmatter: Record<string, unknown>; body: string } {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!match) return { frontmatter: {}, body: raw };
@@ -103,7 +114,7 @@ export async function scanVault(opts: VaultConnectorOptions = {}): Promise<Vault
       body: body.trim(),
       tags,
       reviewFlag: true,
-      createdAt: st.birthtime.toISOString(),
+      createdAt: parseFrontmatterDate(frontmatter) ?? st.mtime.toISOString(),
       updatedAt: st.mtime.toISOString(),
     });
   }
