@@ -1,12 +1,62 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 
 const run = promisify(execFile);
+const CLI = path.join(process.cwd(), "dist", "cli.js");
 
 describe("cli", () => {
-  it("prints the smoke message", async () => {
-    const { stdout } = await run("node", ["--experimental-strip-types", "src/cli.ts"], { cwd: process.cwd() });
-    expect(stdout).toContain("reviewradar-core");
-  }, 20000);
+  let tmp: string;
+  let db: string;
+
+  beforeAll(async () => {
+    tmp = await mkdtemp(path.join(tmpdir(), "reviewradar-cli-"));
+    db = path.join(tmp, "test.db");
+  });
+
+  afterAll(async () => {
+    await rm(tmp, { recursive: true, force: true });
+  });
+
+  it("scan --dry-run prints items without writing a db", async () => {
+    const { stdout } = await run("node", [CLI, "scan", "--dry-run", "--db", db]);
+    expect(stdout).toContain("Dry run");
+    expect(stdout).toContain("item(s)");
+  });
+
+  it("scan ingests into the store", async () => {
+    const { stdout } = await run("node", [CLI, "scan", "--db", db]);
+    expect(stdout).toContain("Scanned");
+  });
+
+  it("queue prints ranked items", async () => {
+    const { stdout } = await run("node", [CLI, "queue", "--db", db]);
+    expect(stdout).toMatch(/\d+\. \[/);
+    expect(stdout).toContain("next:");
+  });
+
+  it("queue --csv emits CSV with header", async () => {
+    const { stdout } = await run("node", [CLI, "queue", "--db", db, "--csv"]);
+    expect(stdout.split("\n")[0]).toContain("id,source,kind");
+  });
+
+  it("next prints the top item and its next action", async () => {
+    const { stdout } = await run("node", [CLI, "next", "--db", db]);
+    expect(stdout).toContain("Top item:");
+    expect(stdout).toContain("next action:");
+  });
+
+  it("next --json emits parseable JSON", async () => {
+    const { stdout } = await run("node", [CLI, "next", "--db", db, "--json"]);
+    const parsed = JSON.parse(stdout);
+    expect(parsed.item).toBeTruthy();
+    expect(parsed.nextAction.label).toBeTruthy();
+  });
+
+  it("unknown command exits non-zero", async () => {
+    await expect(run("node", [CLI, "bogus"])).rejects.toThrow();
+  });
 });

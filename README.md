@@ -26,8 +26,15 @@ Endpoints:
 
 ## CLI
 ```sh
-node packages/reviewradar-cli/dist/cli.js
+node packages/reviewradar-cli/dist/cli.js scan [--dry-run] [--db <path>] [--json]
+node packages/reviewradar-cli/dist/cli.js queue [--db <path>] [--json] [--csv] [--limit <n>]
+node packages/reviewradar-cli/dist/cli.js next [--db <path>] [--json]
 ```
+Or via the `reviewradar` bin once the workspace is linked (`npm install` at the root).
+`scan` pulls items from all connectors into the local SQLite store (`--dry-run` previews without writing).
+`queue` prints the ranked queue with scores, reasons and next actions.
+`next` prints the top item and its one concrete next action.
+Default DB path is `./reviewradar.db`; override with `--db`.
 
 ## Connectors
 - **GitHub** — set `GITHUB_TOKEN` and pass `repo` (e.g. `octocat/hello-world`); falls back to bundled fixture offline.
