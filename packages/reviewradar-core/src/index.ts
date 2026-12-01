@@ -13,3 +13,4 @@ export * from "./types.js";
 export * from "./store.js";
 export * from "./connectors/github.js";
 export * from "./connectors/vault.js";
+export * from "./connectors/calendar.js";
