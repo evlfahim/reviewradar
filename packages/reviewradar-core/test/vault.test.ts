@@ -95,3 +95,23 @@ describe("vault createdAt mtime fallback", () => {
     }
   });
 });
+
+describe("vault relative ids", () => {
+  it("derives ids from vault-relative paths, not absolute paths", async () => {
+    const notes = await scanVault();
+    for (const n of notes) {
+      const item = noteToItem(n);
+      expect(item.id).toBe(`vault:note:${n.relativePath}`);
+      expect(item.id).not.toContain(n.path);
+      expect(item.id).not.toMatch(/^vault:note:\//);
+      expect(item.metadata.relativePath).toBe(n.relativePath);
+    }
+  });
+
+  it("produces identical ids for the same note regardless of vault location", async () => {
+    const notes = await scanVault();
+    const a = noteToItem(notes[0]);
+    const b = noteToItem({ ...notes[0], path: "/some/other/vault/" + notes[0].relativePath });
+    expect(a.id).toBe(b.id);
+  });
+});

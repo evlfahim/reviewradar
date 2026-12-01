@@ -5,6 +5,8 @@ import type { NewReviewItem } from "../types.js";
 
 export interface VaultNote {
   path: string;
+  /** Vault-relative path (forward slashes), used for stable ids. */
+  relativePath: string;
   title: string;
   body: string;
   tags: string[];
@@ -110,6 +112,7 @@ export async function scanVault(opts: VaultConnectorOptions = {}): Promise<Vault
       path.basename(file, ".md");
     notes.push({
       path: file,
+      relativePath: path.relative(vaultPath, file).replace(/\\/g, "/"),
       title,
       body: body.trim(),
       tags,
@@ -122,7 +125,7 @@ export async function scanVault(opts: VaultConnectorOptions = {}): Promise<Vault
 }
 
 export function noteToItem(note: VaultNote): NewReviewItem {
-  const rel = note.path.replace(/\\/g, "/");
+  const rel = (note.relativePath ?? note.path).replace(/\\/g, "/");
   const id = `vault:note:${rel}`;
   return {
     id,
@@ -134,7 +137,7 @@ export function noteToItem(note: VaultNote): NewReviewItem {
     createdAt: note.createdAt,
     updatedAt: note.updatedAt,
     urgency: { priority: 0.6 },
-    metadata: { path: note.path, tags: note.tags },
+    metadata: { path: note.path, relativePath: rel, tags: note.tags },
   };
 }
 
