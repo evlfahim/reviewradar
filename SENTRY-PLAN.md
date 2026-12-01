@@ -36,3 +36,7 @@ Core logic lives in a framework-free TypeScript package (reviewradar-core) with 
 - [x] 8. Add CLI: `reviewradar scan`, `reviewradar queue`, `reviewradar next` printing the top item and its next action
 - [x] 9. Add tests for ranking and each connector with fixture data; ensure `npm test` passes
 - [x] 10. Write README: how to run locally, how to configure connectors, and how to wrap reviewradar-core as a VS Code extension or Obsidian plugin
+- [ ] 11. Use file mtime or frontmatter date (fall back to mtime) instead of birthtime for vault createdAt
+- [ ] 12. Make GET /api/queue read-only (only scan writes) or make dryRun the default for reads
+- [ ] 13. Derive vault item ids from vault-relative paths, not absolute paths
+- [ ] 14. Exit non-zero (e.g. 1) from `next`/`queue` when the queue is empty and suggest running `scan`
