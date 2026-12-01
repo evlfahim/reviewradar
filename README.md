@@ -21,7 +21,7 @@ The web UI serves a ranked queue with reason badges, dry-run preview, approve/sn
 
 Endpoints:
 
-- `GET /api/queue` — ranked queue (`?dryRun=1` previews without writing to the store)
+- `GET /api/queue` — ranked queue from the store (read-only; `?dryRun=1` previews connector items without writing). Only `POST /api/scan` writes to the store.
 - `POST /api/scan` — ingest connectors into the SQLite store (`{"dryRun":true}` previews)
 - `POST /api/action` — `{id, action: approve|snooze|dismiss|open, snoozeHours?}`
 - `GET /api/export.csv` — CSV export of the ranked queue

@@ -40,12 +40,12 @@ const server = http.createServer(async (req, res) => {
   try {
     if (p === "/api/queue" && req.method === "GET") {
       const dryRun = url.searchParams.get("dryRun") === "1";
-      const items = await collectItems();
       if (dryRun) {
+        const items = await collectItems();
         const ranked = rankItems(items.map((i) => ({ ...i, status: "pending", updatedAt: i.updatedAt ?? new Date().toISOString(), metadata: i.metadata ?? {}, urgency: i.urgency ?? {} })));
         return send(res, 200, JSON.stringify({ dryRun: true, items: ranked.map((r) => ({ ...r, nextAction: nextAction(r.item) })) }));
       }
-      for (const i of items) store.upsert(i);
+      // Read-only: never writes to the store. Scan is the only writer.
       const ranked = rankItems(store.list());
       return send(res, 200, JSON.stringify({ dryRun: false, items: ranked.map((r) => ({ ...r, nextAction: nextAction(r.item) })) }));
     }
