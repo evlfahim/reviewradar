@@ -8,3 +8,6 @@ export interface SmokeResult {
 export function smokeCheck(): SmokeResult {
   return { ok: true, message: `reviewradar-core ${REVIEWRADAR_VERSION} ready` };
 }
+
+export * from "./types.js";
+export * from "./store.js";

@@ -1,0 +1,2 @@
+- 2026-12-01 11:10 Step 1 done: Scaffolded npm workspace: reviewradar-core (TS library with smoke test), reviewradar-cli (bin + test), web (Vite/TS UI). npm install, build and vitest all pass.
+- 2026-12-01 11:20 Step 2 done: Added unified ReviewItem schema (types.ts) and SQLite store with migration 001 (items table) in reviewradar-core; 5 store tests pass; build clean.
