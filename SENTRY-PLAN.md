@@ -26,7 +26,7 @@ TypeScript/Node (core library) + local SQLite (better-sqlite3) + a lightweight l
 Core logic lives in a framework-free TypeScript package (reviewradar-core) with a CLI; wrap it as a VS Code extension (webview panel) or Obsidian plugin by importing the same package — no UI code in core
 
 ## Steps
-- [ ] 1. Scaffold npm workspace: reviewradar-core (TS library) + reviewradar-cli + web UI; add vitest and a passing smoke test
+- [x] 1. Scaffold npm workspace: reviewradar-core (TS library) + reviewradar-cli + web UI; add vitest and a passing smoke test
 - [ ] 2. Define the unified ReviewItem schema (id, source, title, body, timestamps, urgency hints) and a SQLite migration for the items table
 - [ ] 3. Implement GitHub connector: fetch open PRs, review comments and CI check status into the store (token from env, offline fallback to fixtures)
 - [ ] 4. Implement vault connector: scan Obsidian vault for notes tagged/flagged for review (e.g. #review) into the store
